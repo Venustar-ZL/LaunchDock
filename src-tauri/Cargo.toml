@@ -1,0 +1,40 @@
+[package]
+name = "launchdock"
+version = "0.1.0"
+description = "A lightweight visual launchd manager for macOS"
+authors = ["LaunchDock Contributors"]
+license = "MIT OR Apache-2.0"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "launchdock_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+plist = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+similar = "2"
+dirs = "6"
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+
+[profile.release.build-override]
+opt-level = 0
+strip = "none"

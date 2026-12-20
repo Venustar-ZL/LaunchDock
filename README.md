@@ -3,7 +3,7 @@
 A lightweight visual launchd manager for macOS — see, start, stop and debug
 your LaunchAgents without touching plist files or memorizing `launchctl`.
 
-> Status: early development. The design and roadmap live in
+> Status: MVP implemented (v0.1.0). The design lives in
 > [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Why
@@ -44,6 +44,21 @@ root), which keeps the app free of privileged helpers.
 ## Requirements
 
 - macOS 13 or later, Apple Silicon or Intel.
+
+## Development
+
+```bash
+pnpm install
+pnpm tauri dev
+```
+
+Run tests and build a macOS `.app` bundle:
+
+```bash
+cargo test --manifest-path src-tauri/Cargo.toml
+pnpm build
+pnpm tauri build --bundles app
+```
 
 ## License
 

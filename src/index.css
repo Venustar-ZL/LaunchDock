@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --surface-sidebar: #f3f4f6;
+    --surface-canvas: #fafafa;
+    --surface-elevated: #ffffff;
+    --surface-inset: #f4f5f7;
+    --border-hairline: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.14);
+    --ink-primary: #111318;
+    --ink-secondary: #525866;
+    --ink-muted: #868c98;
+    --select-bg: rgba(15, 23, 42, 0.065);
+    --hover-bg: rgba(15, 23, 42, 0.04);
+  }
+
+  .dark {
+    --surface-sidebar: #13151a;
+    --surface-canvas: #0c0d11;
+    --surface-elevated: #171920;
+    --surface-inset: #111318;
+    --border-hairline: rgba(255, 255, 255, 0.075);
+    --border-strong: rgba(255, 255, 255, 0.13);
+    --ink-primary: #f1f3f6;
+    --ink-secondary: #9aa1b0;
+    --ink-muted: #666d7c;
+    --select-bg: rgba(255, 255, 255, 0.085);
+    --hover-bg: rgba(255, 255, 255, 0.045);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    background: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+    font-variant-ligatures: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mac-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.dark .mac-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.mac-hairline-b {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.mac-hairline-t {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.mac-hairline-r {
+  border-right: 1px solid var(--border-hairline);
+}
+
+.mac-divider > * + * {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.mac-input {
+  background: var(--surface-inset);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.mac-input:focus {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.65);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+.mac-btn {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.025);
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.mac-btn:hover:not(:disabled) {
+  background: var(--hover-bg);
+  border-color: var(--border-strong);
+}
+
+.mac-btn-primary {
+  background: #181a20;
+  color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+
+.mac-btn-primary:hover:not(:disabled) {
+  background: #272b36;
+}
+
+.dark .mac-btn-primary {
+  background: #f1f3f6;
+  color: #0e1015;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.dark .mac-btn-primary:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+/* Refined macOS overlay scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 134, 148, 0.24);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 134, 148, 0.44);
+}
